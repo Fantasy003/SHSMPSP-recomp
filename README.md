@@ -1,3 +1,5 @@
+**WARNING: AI ASSISTED PROJECT (CHATGPT CODEX)**
+
 # Silent Hill Shattered Memories Recomp
 
 An experimental Windows x64 recompilation of the **PSP USA version of Silent Hill Shattered Memories**, using a native Vulkan renderer and PC controls.
