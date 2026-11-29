@@ -1,0 +1,47 @@
+{
+  "repositories": {
+    "psp-recompilation-project": {
+      "url": "https://github.com/sal063/PSP-recompilation-project.git",
+      "commit": "da17b0e1db209206a407d097d132201e516e3855"
+    },
+    "psprecomp": {
+      "url": "https://github.com/sp00nznet/psprecomp.git",
+      "commit": "5ca18fac1691a4a7b40ae683dabdf72a5703d2b8"
+    },
+    "pspdecrypt": {
+      "url": "https://github.com/John-K/pspdecrypt.git",
+      "commit": "c156627db7634d395c380c0a9589130f603307fc"
+    },
+    "Vulkan-Headers": {
+      "url": "https://github.com/KhronosGroup/Vulkan-Headers.git",
+      "commit": "9fbc2a782ee3f8a4db64e7d991e23da75e893f44"
+    }
+  },
+  "downloads": [
+    {
+      "name": "pspdecrypt.zip",
+      "url": "https://github.com/John-K/pspdecrypt/releases/download/1.0/pspdecrypt-1.0-windows.zip",
+      "sha256": "b915e4ce30f4e0309c71b7044584a466be17a181f889f40bcc7f6fd82ba2d045"
+    },
+    {
+      "name": "w64devkit.exe",
+      "url": "https://github.com/skeeto/w64devkit/releases/download/v2.11.0/w64devkit-x64-2.11.0.7z.exe",
+      "sha256": "54c2bb9962e8a30c8270e34c5efc3d5fee579f53087fa7d435b95fbba2af7b2b"
+    },
+    {
+      "name": "SDL3-devel.zip",
+      "url": "https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-devel-3.4.18-mingw.zip",
+      "sha256": "cd98158c8d025a816f430a600b4e9526524e6219ee884ec72bd498b80fd3bf58"
+    },
+    {
+      "name": "ffmpeg-N-128227-g4811625b5f-win64-lgpl-shared.zip",
+      "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-10-31-12-59/ffmpeg-N-128227-g4811625b5f-win64-lgpl-shared.zip",
+      "sha256": "df0064c654faad1537cbf31c399cd93d3aaf6147e23de094a62884ecd480a6bf"
+    },
+    {
+      "name": "glslang.zip",
+      "url": "https://github.com/KhronosGroup/glslang/releases/download/16.6.0/glslang-16.6.0-windows-x86_64-release.zip",
+      "sha256": "82bf434e69b9bb4829de7e2b4bc2c5e7a7861e53d66cf75e5cc70f5f694a8d9b"
+    }
+  ]
+}

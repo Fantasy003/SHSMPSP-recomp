@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Preserve whitespace from upstream code carried inside the runtime patch.
+*.patch -whitespace
