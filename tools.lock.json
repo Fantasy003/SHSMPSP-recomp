@@ -43,5 +43,13 @@
       "url": "https://github.com/KhronosGroup/glslang/releases/download/16.6.0/glslang-16.6.0-windows-x86_64-release.zip",
       "sha256": "82bf434e69b9bb4829de7e2b4bc2c5e7a7861e53d66cf75e5cc70f5f694a8d9b"
     }
-  ]
+  ],
+  "builder": {
+    "pyinstaller": "6.22.3",
+    "git": {
+      "name": "MinGit-2.56.1-64-bit.zip",
+      "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/MinGit-2.56.1-64-bit.zip",
+      "sha256": "4a92850b6e917da4fd010669b614b55dccf5b0ec333a534cc4be4700dfefdafd"
+    }
+  }
 }

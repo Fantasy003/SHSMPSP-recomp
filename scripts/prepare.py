@@ -4,7 +4,10 @@ import hashlib
 import json
 import struct
 import subprocess
-import sys
+import argparse
+
+from game_dump import extracted_root, read_sfo
+from python_runtime import python_command
 
 ROOT = Path(__file__).resolve().parents[1]
 DISC = ROOT / 'Silent Hill - Shattered Memories (USA)'
@@ -13,25 +16,21 @@ TOOLKIT = ROOT / 'tools/psp-recompilation-project'
 BASE = 0x08804000
 
 def run(*args, log=None):
+    import os
+    environment = dict(os.environ)
+    if log:
+        environment['SH_SCRIPT_LOG'] = str(log.resolve())
     with log.open('w', encoding='utf-8') if log else open(__import__('os').devnull, 'w') as out:
         subprocess.run([str(a) for a in args], check=True, cwd=ROOT,
-                       stdout=out if log else None, stderr=subprocess.STDOUT)
+                       env=environment, stdout=out if log else None, stderr=subprocess.STDOUT)
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--disc', type=Path, default=DISC, help='Extracted PSP dump directory')
+    disc = extracted_root(parser.parse_args().disc)
     BUILD.mkdir(parents=True, exist_ok=True)
-    sfo = (DISC/'PSP_GAME/PARAM.SFO').read_bytes()
-    magic, version, keys, values, count = struct.unpack_from('<5I', sfo)
-    if magic != 0x46535000:
-        raise ValueError('Invalid PARAM.SFO')
-    fields = {}
-    for i in range(count):
-        key, fmt, length, maximum, offset = struct.unpack_from('<HHIII', sfo, 20+16*i)
-        name = sfo[keys+key:sfo.index(0, keys+key)].decode()
-        raw = sfo[values+offset:values+offset+length]
-        fields[name] = int.from_bytes(raw, 'little') if fmt == 0x404 else raw.rstrip(b'\0').decode()
-    if fields.get('DISC_ID') != 'ULUS10450':
-        raise ValueError('This profile only supports ULUS10450')
-    encrypted = DISC/'PSP_GAME/SYSDIR/EBOOT.BIN'
+    fields = read_sfo((disc/'PSP_GAME/PARAM.SFO').read_bytes())
+    encrypted = disc/'PSP_GAME/SYSDIR/EBOOT.BIN'
     elf = BUILD/'eboot.elf'
     run(ROOT/'tools/pspdecrypt-bin/pspdecrypt.exe', '-o', elf, encrypted, log=BUILD/'decrypt.log')
     data = elf.read_bytes()
@@ -43,7 +42,7 @@ def main():
         ('imports', [elf, hex(BASE), '--toml='+str(BUILD/'shattered_imports.toml')]),
         ('codegen', [elf, BUILD/'shattered_recomp.c', '--base='+hex(BASE)]),
     ]:
-        run(sys.executable, TOOLKIT/'tools'/f'{script}.py', *args, log=BUILD/f'{script}.log')
+        run(*python_command(TOOLKIT/'tools'/f'{script}.py', *args), log=BUILD/f'{script}.log')
     # SceModuleInfo's address comes from the ELF section table, not the encrypted header.
     shoff = struct.unpack_from('<I', data, 32)[0]
     entsize, count, names_index = struct.unpack_from('<3H', data, 46)

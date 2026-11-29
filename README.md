@@ -10,7 +10,27 @@ This repository contains the recompilation tools, project source, runtime patche
 
 **This is a development build. The full campaign has not been validated. The 120 FPS mode is experimental and has reported timing problems, including faster movement, scenes and dialogue. Some advanced graphics features are implemented but still need hardware or in-game validation.** See [Current status and limitations](#current-status-and-limitations) before playing.
 
-## Requirements
+## Build through the Windows app
+
+`ShatteredMemoriesBuilder.exe` provides a window for selecting an extracted dump or an uncompressed PSP UMD `.iso` and choosing a new output folder. Confirm that the dump comes from your own legitimate copy, then choose **Build game**. The builder validates the USA `ULUS10450` disc and version `1.00` before compilation.
+
+The standalone app includes Python and the project source snapshot. It downloads a checksum-verified portable Git and the pinned compiler/runtime dependencies automatically. Git and Python installations are optional when using this packaged app. Windows and a working Vulkan driver are still required. The first build needs internet access, several gigabytes of free space and several minutes for translation and compilation.
+
+When finished, open **Silent Hill Shattered Memories.exe** in the generated folder or choose **Play game** in the builder. The folder contains `game/` with your locally copied/extracted dump, `runtime/` with the compiled game and libraries, the launcher, build information and license notices. Keep that folder together. Saves and PC settings are created under `runtime/`. The original input dump is read without modification.
+
+Choose a new, nonexistent output directory. The builder publishes the completed directory after all stages succeed. A failed or cancelled build retains its log, cache and an unfinished staging folder when one has been created. The full logs are available through **Open log**. The cache normally lives under `%LOCALAPPDATA%/ShatteredMemRecompBuilder/` and is reused for subsequent builds of the same source snapshot. Compressed CSO images need to be decompressed to ISO first.
+
+To package the builder from source, use the pinned PyInstaller version from `tools.lock.json`.
+
+```powershell
+python -m venv build/builder-tools
+.\build\builder-tools\Scripts\python.exe -m pip install pyinstaller==6.22.3
+.\build\builder-tools\Scripts\python.exe scripts/package_builder.py
+```
+
+The result is `build/builder/ShatteredMemoriesBuilder.exe`. Its embedded `project.zip` contains code and notices, with game resources and local generated outputs excluded. The builder's source and packaging script are tracked in this repository. Build the executable locally when using a source checkout.
+
+## Command-line build requirements
 
 - Windows 10 or 11, x64.
 - A Vulkan-capable GPU with its driver and Vulkan loader installed. Development and local testing have used a GeForce RTX 3060 and Ryzen 7 5800X. Performance on other hardware is unverified.
@@ -24,14 +44,14 @@ This repository contains the recompilation tools, project source, runtime patche
 Clone this repository and open PowerShell in its directory. For this private repository, GitHub authentication and repository access are required.
 
 ```powershell
-git clone https://github.com/Fantasy003/Silent-Hill-Shattered-Memories-Recomp.git
-cd Silent-Hill-Shattered-Memories-Recomp
+git clone https://github.com/Fantasy003/SHSMPSP-recomp.git
+cd SHSMPSP-recomp
 ```
 
 Extract the contents of your own game dump into the following directory at the repository root. Preserve its filenames and directory structure.
 
 ```text
-Silent-Hill-Shattered-Memories-Recomp/
+SHSMPSP-recomp/
   scripts/
   src/
   patches/
@@ -221,6 +241,8 @@ python scripts/test_audio_feeder.py
 python scripts/test_sas.py
 python scripts/test_video.py
 python scripts/test_input.py
+python tests/test_builder.py
+python scripts/test_launcher.py
 ```
 
 The tests exercise translation, PSP services, framebuffer and lighting cases, media decode and input. Some require Vulkan, Windows media support, an interactive window or your prepared local game. Passing them covers those specific regressions and still leaves full-campaign validation pending.

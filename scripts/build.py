@@ -8,6 +8,7 @@ import re
 import shutil
 import filecmp
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build/shattered'
@@ -21,6 +22,8 @@ FAST_MODE = True
 WATCH_MODE = False
 
 def run(args, **kwargs):
+    kwargs.setdefault('stdout', sys.stdout)
+    kwargs.setdefault('stderr', sys.stderr)
     subprocess.run([str(a) for a in args], check=True, env=ENV, **kwargs)
 
 # ULUS10450 hooks for timing, PC input, camera, flashlight posing and weather.
